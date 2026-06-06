@@ -566,6 +566,7 @@ export class TreeSitterExtractor {
       visitNode: (node) => self.visitNode(node),
       visitFunctionBody: (body, functionId) => self.visitFunctionBody(body, functionId),
       addUnresolvedReference: (ref) => self.unresolvedReferences.push(ref),
+      extractTypeAnnotations: (node, nodeId) => self.extractTypeAnnotations(node, nodeId),
       pushScope: (nodeId) => self.nodeStack.push(nodeId),
       popScope: () => self.nodeStack.pop(),
       get filePath() { return self.filePath; },
@@ -2544,7 +2545,7 @@ export class TreeSitterExtractor {
    * Languages that support type annotations (TypeScript, etc.)
    */
   private readonly TYPE_ANNOTATION_LANGUAGES = new Set([
-    'typescript', 'tsx', 'dart', 'kotlin', 'swift', 'rust', 'go', 'java', 'csharp',
+    'typescript', 'tsx', 'dart', 'kotlin', 'swift', 'rust', 'go', 'java', 'csharp', 'rescript',
   ]);
 
   /**
@@ -2561,6 +2562,8 @@ export class TreeSitterExtractor {
     // Go
     'int8', 'int16', 'int32', 'int64', 'uint8', 'uint16', 'uint32', 'uint64',
     'float32', 'float64', 'complex64', 'complex128', 'rune', 'error',
+    // ReScript
+    'unit', 'option', 'list', 'result', 'promise', 'array', 'dict', 'map', 'set', 'date',
   ]);
 
   /**
